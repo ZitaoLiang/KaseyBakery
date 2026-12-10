@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KaseyBakery · 海牙手工亚洲烘焙</title>
+  <meta
+    name="description"
+    content="KaseyBakery — Handcrafted soft & fluffy Asian breads freshly baked in Den Haag, Netherlands. Japanese Shio Pan, Milk Loaf, Rice Buns, Bagels & Pretzels."
+  />
+  <link rel="icon" type="image/jpeg" href="assets/images/kasey-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Grandstander:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部轮播公告栏 (Chiidou 同款暖橄榄棕细条) -->
+  <div class="announcement-bar" role="region" aria-label="Store announcements">
+    <button class="ann-arrow" id="annPrev" aria-label="Previous announcement">‹</button>
+    <p class="ann-text" id="annText"></p>
+    <button class="ann-arrow" id="annNext" aria-label="Next announcement">›</button>
+  </div>
+
+  <!-- 粘性暖杏色页头 -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="KaseyBakery Home">
+        <img src="assets/images/kasey-logo.jpg" alt="KaseyBakery Mascot Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">KaseyBakery</span>
+          <span class="brand-sub">Den Haag · Handcrafted</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#top" class="nav-link" data-i18n="nav.home">主页</a>
+        <a href="#menu" class="nav-link" data-i18n="nav.order">订购菜单</a>
+        <a href="#gallery" class="nav-link" data-i18n="nav.gallery">烘焙作品</a>
+        <a href="#policy" class="nav-link" data-i18n="nav.policy">预定与配送</a>
+        <a href="#about" class="nav-link" data-i18n="nav.about">关于 Kasey</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">联系我们</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- 三语切换器 中文 / EN / NL -->
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang="zh">中</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="nl">NL</button>
+        </div>
+
+        <button class="icon-btn" id="searchToggleBtn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button class="icon-btn cart-trigger" id="cartOpenBtn" aria-label="Open Cart">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 展开式顶部搜索栏 -->
+    <div class="header-search-bar" id="headerSearchBar" hidden>
+      <div class="container header-search-inner">
+        <input type="search" id="globalSearchInput" autocomplete="off" />
+        <button class="search-close-btn" id="searchCloseBtn" aria-label="Close search">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 营业 / 开团状态提示条 -->
+    <section class="status-strip" id="statusStrip">
+      <div class="container status-strip-inner">
+        <span class="status-pill" id="statusBadge"></span>
+        <p class="status-msg" id="statusNotice"></p>
+      </div>
+    </section>
+
+    <!-- 温馨插画 & 实拍轮播主图 Hero -->
+    <section class="hero-section">
+      <div class="hero-carousel" id="heroCarousel">
+        <div class="hero-slide active" style="background-image: url('assets/images/hero-bakery.jpg');">
+          <div class="hero-overlay"></div>
+          <div class="container hero-content">
+            <span class="hero-eyebrow" id="heroEyebrow0"></span>
+            <h1 class="hero-title" id="heroTitle0"></h1>
+            <p class="hero-subtitle" id="heroSubtitle0"></p>
+            <div class="hero-cta-row">
+              <a href="#menu" class="btn btn-primary" id="heroCtaPrimary0"></a>
+              <a href="#gallery" class="btn btn-ghost-light" id="heroCtaSecondary0"></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-slide" style="background-image: url('assets/images/hero-oven.jpg');">
+          <div class="hero-overlay"></div>
+          <div class="container hero-content">
+            <span class="hero-eyebrow" id="heroEyebrow1"></span>
+            <h2 class="hero-title" id="heroTitle1"></h2>
+            <p class="hero-subtitle" id="heroSubtitle1"></p>
+            <div class="hero-cta-row">
+              <a href="#categories" class="btn btn-primary" id="heroCtaPrimary1"></a>
+              <a href="#policy" class="btn btn-ghost-light" id="heroCtaSecondary1"></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-controls">
+          <button class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+          <button class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 品牌标语带 -->
+    <section class="tagline-section">
+      <div class="container tagline-inner">
+        <span class="eyebrow" data-i18n="tagline.eyebrow">OUR CRAFT</span>
+        <h2 class="tagline-title" data-i18n="tagline.title"></h2>
+        <p class="tagline-desc" data-i18n="tagline.desc"></p>
+      </div>
+    </section>
+
+    <!-- 8 大烘焙品类宫格 -->
+    <section class="section categories-section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="categoriesSection.title"></h2>
+            <p class="section-subtitle" data-i18n="categoriesSection.subtitle"></p>
+          </div>
+          <button class="btn btn-outline btn-sm" id="viewAllCatBtn" data-i18n="categoriesSection.viewAll"></button>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- 本周菜单 & 交互式网店 -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="title-with-badge">
+              <h2 class="section-title" data-i18n="menuSection.title"></h2>
+              <span class="sheet-sync-pill" id="sheetSyncBadge" hidden></span>
+            </div>
+            <p class="section-subtitle" data-i18n="menuSection.subtitle"></p>
+          </div>
+          <span class="items-count" id="itemsCount"></span>
+        </div>
+
+        <!-- 品类筛选胶囊 -->
+        <div class="filter-pills" id="categoryPills" role="tablist"></div>
+
+        <!-- 搜索 / 有货过滤 / 排序栏 -->
+        <div class="menu-toolbar">
+          <div class="toolbar-search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="menuSearchInput" autocomplete="off" />
+          </div>
+
+          <div class="toolbar-right">
+            <label class="toggle-check">
+              <input type="checkbox" id="inStockOnlyCheck" />
+              <span data-i18n="menuSection.inStockOnly">仅看有货</span>
+            </label>
+
+            <select id="sortSelect" class="sort-select" aria-label="Sort products">
+              <option value="featured" data-i18n="menuSection.sortFeatured"></option>
+              <option value="price-asc" data-i18n="menuSection.sortPriceAsc"></option>
+              <option value="price-desc" data-i18n="menuSection.sortPriceDesc"></option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 商品卡片网格 -->
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty-state" id="emptyMenuState" hidden>
+          <p data-i18n="menuSection.noResults"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 烘焙作品集 Gallery -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow" data-i18n="gallerySection.eyebrow"></span>
+          <h2 class="section-title" data-i18n="gallerySection.title"></h2>
+          <p class="section-subtitle" data-i18n="gallerySection.subtitle"></p>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- 下单前小贴士 & 坚持 -->
+    <section class="section process-section">
+      <div class="container">
+        <h2 class="section-title centered-title" data-i18n="processSection.title"></h2>
+        <div class="process-grid" id="processGrid"></div>
+      </div>
+    </section>
+
+    <!-- 预定、海牙自提与 PostNL 邮寄政策 -->
+    <section class="section policy-section" id="policy">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow" data-i18n="policySection.eyebrow"></span>
+          <h2 class="section-title" data-i18n="policySection.title"></h2>
+        </div>
+
+        <div class="policy-steps" id="policySteps"></div>
+
+        <div class="policy-cards-row">
+          <div class="policy-card">
+            <h3 data-i18n="policySection.shippingTitle"></h3>
+            <ul class="policy-list">
+              <li>🏠 <span data-i18n="policySection.pickupRule"></span></li>
+              <li>📦 <span data-i18n="policySection.postnlRule"></span></li>
+            </ul>
+          </div>
+          <div class="policy-card">
+            <h3 data-i18n="policySection.returnTitle"></h3>
+            <p data-i18n="policySection.returnText"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于 KaseyBakery -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-media">
+          <img src="assets/images/hero-oven.jpg" alt="KaseyBakery Fresh Bakes in Den Haag" class="about-photo" loading="lazy" />
+          <img src="assets/images/kasey-logo.jpg" alt="KaseyBakery Mascot" class="about-stamp" />
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow" data-i18n="aboutSection.eyebrow"></span>
+          <h2 class="section-title" data-i18n="aboutSection.title"></h2>
+          <p data-i18n="aboutSection.p1"></p>
+          <p data-i18n="aboutSection.p2"></p>
+          <div class="about-badges" id="aboutBadges"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系我们 & 每周上新提醒 -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="eyebrow" data-i18n="contactSection.eyebrow"></span>
+          <h2 class="section-title" data-i18n="contactSection.title"></h2>
+          <p class="section-subtitle" data-i18n="contactSection.subtitle"></p>
+
+          <div class="contact-cards">
+            <div class="contact-item">
+              <span class="contact-label" data-i18n="contactSection.wechatLabel"></span>
+              <div class="contact-val-row">
+                <strong id="contactWechatId"></strong>
+                <button class="btn btn-outline btn-xs" id="copyWechatBtn" data-i18n="contactSection.copyWechat"></button>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label" data-i18n="contactSection.whatsappLabel"></span>
+              <div class="contact-val-row">
+                <a id="contactWhatsappLink" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-xs" data-i18n="contactSection.whatsappBtn"></a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label" data-i18n="contactSection.emailLabel"></span>
+              <a id="contactEmailLink" href="#" class="contact-link"></a>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label" data-i18n="contactSection.socialLabel"></span>
+              <p class="contact-social-text" id="contactSocialText"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="drop-alert-card">
+          <img src="assets/images/kasey-logo.jpg" alt="KaseyBakery" class="drop-alert-mascot" />
+          <h3 data-i18n="contactSection.dropAlertTitle"></h3>
+          <p data-i18n="contactSection.dropAlertDesc"></p>
+          <form id="dropAlertForm" class="drop-alert-form">
+            <input type="text" id="dropAlertInput" required />
+            <button type="submit" class="btn btn-primary" data-i18n="contactSection.dropAlertBtn"></button>
+          </form>
+          <p class="drop-alert-msg" id="dropAlertMsg" hidden></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/kasey-logo.jpg" alt="KaseyBakery" class="footer-logo" />
+        <div>
+          <p class="footer-rights" id="footerRights"></p>
+          <p class="footer-note" data-i18n="footer.note"></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 商品详情弹窗（含过敏原 / 营养表 / 保存 / 复烤 4 大折叠栏） -->
+  <div class="modal-backdrop" id="productModalBackdrop" hidden>
+    <div class="modal-card product-modal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <button class="modal-close" id="pmCloseBtn" aria-label="Close">✕</button>
+      <div class="pm-grid">
+        <div class="pm-media">
+          <img id="pmImage" src="" alt="" />
+        </div>
+        <div class="pm-body">
+          <div class="pm-meta-row">
+            <span class="pm-category" id="pmCategory"></span>
+            <span class="pm-weight" id="pmWeight"></span>
+          </div>
+          <h3 class="pm-title" id="pmTitle"></h3>
+          <p class="pm-price" id="pmPrice"></p>
+          <p class="pm-desc" id="pmDesc"></p>
+
+          <div class="pm-action-row">
+            <div class="qty-control" id="pmQtyControl">
+              <button type="button" id="pmQtyMinus">−</button>
+              <span id="pmQtyValue">1</span>
+              <button type="button" id="pmQtyPlus">+</button>
+            </div>
+            <button type="button" class="btn btn-primary pm-add-btn" id="pmAddBtn"></button>
+          </div>
+
+          <div class="accordions" id="pmAccordions"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 作品集大图 Lightbox -->
+  <div class="modal-backdrop" id="lightboxBackdrop" hidden>
+    <div class="lightbox-card" role="dialog" aria-modal="true">
+      <button class="modal-close lightbox-close" id="lightboxCloseBtn" aria-label="Close">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- 右侧滑动购物车抽屉 -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <h3 data-i18n="cart.title">我的购物车</h3>
+      <div class="cart-header-actions">
+        <button class="text-btn" id="cartClearBtn" data-i18n="cart.clearBtn"></button>
+        <button class="icon-btn" id="cartCloseBtn" aria-label="Close cart">✕</button>
+      </div>
+    </div>
+
+    <div class="free-ship-banner" id="freeShipBanner" hidden>
+      <p id="freeShipText"></p>
+      <div class="free-ship-track">
+        <div class="free-ship-fill" id="freeShipFill"></div>
+      </div>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer" id="cartFooter">
+      <p class="cart-min-hint" data-i18n="cart.minOrderHint"></p>
+      <div class="cart-subtotal-row">
+        <span data-i18n="cart.subtotal"></span>
+        <strong id="cartSubtotal">€0,00</strong>
+      </div>
+      <button class="btn btn-primary btn-full" id="cartCheckoutBtn" data-i18n="cart.checkoutBtn"></button>
+    </div>
+  </aside>
+
+  <!-- 方案一零费用结账弹窗（海牙自提 / PostNL + 一键微信/WhatsApp/Tikkie） -->
+  <div class="modal-backdrop" id="checkoutBackdrop" hidden>
+    <div class="modal-card checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="modal-close" id="checkoutCloseBtn" aria-label="Close">✕</button>
+
+      <!-- 表单视图 -->
+      <div id="checkoutFormView">
+        <h3 class="checkout-title" id="checkoutTitle" data-i18n="checkout.title"></h3>
+        <p class="checkout-sub" data-i18n="checkout.subtitle"></p>
+
+        <form id="checkoutForm" class="checkout-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" data-i18n="checkout.deliveryMethod"></label>
+            <div class="delivery-options">
+              <label class="delivery-option active" data-method="pickup">
+                <input type="radio" name="deliveryMethod" value="pickup" checked />
+                <div>
+                  <strong data-i18n="checkout.pickupOption"></strong>
+                  <span data-i18n="checkout.pickupPrice"></span>
+                </div>
+              </label>
+              <label class="delivery-option" data-method="postnl">
+                <input type="radio" name="deliveryMethod" value="postnl" />
+                <div>
+                  <strong data-i18n="checkout.postnlOption"></strong>
+                  <span data-i18n="checkout.postnlPrice"></span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group" id="pickupSlotGroup">
+            <label class="form-label" for="pickupSlotSelect" data-i18n="checkout.pickupSlotLabel"></label>
+            <select id="pickupSlotSelect" class="form-input"></select>
+            <p class="field-hint" id="pickupAreaHint"></p>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="custName" data-i18n="checkout.nameLabel"></label>
+              <input type="text" id="custName" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="custContact" data-i18n="checkout.contactLabel"></label>
+              <input type="text" id="custContact" class="form-input" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="custEmail" data-i18n="checkout.emailLabel"></label>
+            <input type="email" id="custEmail" class="form-input" />
+          </div>
+
+          <div id="shippingAddressFields" hidden>
+            <div class="form-group">
+              <label class="form-label" for="custAddress" data-i18n="checkout.addressLabel"></label>
+              <input type="text" id="custAddress" class="form-input" />
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="custPostcode" data-i18n="checkout.postcodeLabel"></label>
+                <input type="text" id="custPostcode" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="custCity" data-i18n="checkout.cityLabel"></label>
+                <input type="text" id="custCity" class="form-input" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="custNotes" data-i18n="checkout.notesLabel"></label>
+            <textarea id="custNotes" class="form-input" rows="2"></textarea>
+          </div>
+
+          <div class="checkout-summary-box">
+            <div class="summary-line">
+              <span data-i18n="checkout.summaryItems"></span>
+              <span id="coSubtotal">€0,00</span>
+            </div>
+            <div class="summary-line">
+              <span data-i18n="checkout.summaryShipping"></span>
+              <span id="coShipping">€0,00</span>
+            </div>
+            <div class="summary-line summary-total">
+              <strong data-i18n="checkout.summaryTotal"></strong>
+              <strong id="coTotal">€0,00</strong>
+            </div>
+          </div>
+
+          <p class="checkout-error" id="checkoutError" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-full" data-i18n="checkout.submitBtn"></button>
+        </form>
+      </div>
+
+      <!-- 订单生成成功视图 -->
+      <div id="checkoutSuccessView" hidden>
+        <div class="success-head">
+          <div class="success-icon">🥐</div>
+          <h3 data-i18n="checkout.successTitle"></h3>
+          <p class="order-ref-pill">
+            <span data-i18n="checkout.successOrderNo"></span>: <strong id="generatedOrderNo"></strong>
+          </p>
+          <p class="success-desc" data-i18n="checkout.successStepDesc"></p>
+        </div>
+
+        <pre class="order-receipt-box" id="orderReceiptText"></pre>
+
+        <div class="payment-note-box" id="paymentNoteBox"></div>
+
+        <div class="success-actions">
+          <button type="button" class="btn btn-primary btn-full" id="copyOrderBtn"></button>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full" id="sendWhatsappOrderBtn"></a>
+          <div class="success-secondary-row">
+            <a href="#" class="btn btn-outline btn-sm" id="sendEmailOrderBtn"></a>
+            <a href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm" id="openTikkieBtn" hidden></a>
+            <button type="button" class="btn btn-ghost-dark btn-sm" id="finishOrderBtn" data-i18n="checkout.backToShop"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
